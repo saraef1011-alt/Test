@@ -1,0 +1,23 @@
+name = "test-exam-classroom"
+main = "worker.js"
+compatibility_date = "2026-11-30"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "CLASSROOM"
+class_name = "Classroom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Classroom"]
+
+[[r2_buckets]]
+binding = "EXAMS"
+bucket_name = "test-exam-private"
+
+# Configure these as Worker secrets (do not put secrets in this file):
+# wrangler secret put TEACHER_PASSWORD
+# wrangler secret put SESSION_SECRET
