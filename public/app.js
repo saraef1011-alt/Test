@@ -11,7 +11,7 @@ $('logout').onclick=async()=>{try{await post('logout',{})}catch{}sessionStorage.
 $('uploadButton').onclick=()=>{const f=$('uploadForm');if(f.requestSubmit)f.requestSubmit();else $('uploadForm').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));};
 $('uploadForm').onsubmit=async e=>{
 e.preventDefault();
-const button=$('uploadForm').querySelector('button[type="submit"],button:not([type])');
+const button=$('uploadButton');
 const examFile=$('examFile').files[0],keyFile=$('keyFile').files[0];
 if(!examFile||!keyFile)return toast('هر دو فایل آزمون و پاسخ‌نامه را انتخاب کن');
 if(!room)return toast('ابتدا کلاس را بساز');
