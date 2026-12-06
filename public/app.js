@@ -44,7 +44,7 @@ function setupStudentDataChannel(channel){
  channel.onmessage=e=>{
   if(typeof e.data==='string'){
    let msg;try{msg=JSON.parse(e.data)}catch{return}
-   if(msg.type==='exam-start'){receivedExamParts=[];receivedExamBytes=0;receivedExamExpected=Number(msg.size)||0;toast('دریافت فایل آزمون شروع شد…')}
+   if(msg.type==='exam-start'){receivedExamParts=[];receivedExamBytes=0;receivedExamExpected=Number(msg.size)||0;$('openPdf').disabled=true;$('openPdf').textContent='در حال دریافت PDF آزمون…';toast('دریافت فایل آزمون شروع شد…')}
    if(msg.type==='exam-end'){
     if(receivedExamExpected&&receivedExamBytes!==receivedExamExpected){toast('دریافت PDF کامل نشد؛ اتصال را بررسی کن و دوباره وارد کلاس شو.');return}
     const blob=new Blob(receivedExamParts,{type:'application/pdf'});
